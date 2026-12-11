@@ -130,6 +130,9 @@ new ActionsPolicy(org, 'actions', {
   // Workflows that need to write ask for it in the workflow file.
   defaultWorkflowPermissions: 'read',
   canApprovePullRequestReviews: false,
+  // Longer than a pull request usually stays open, so its required checks do
+  // not expire before it merges.
+  retentionDays: 30,
 });
 
 // ---- Code security --------------------------------------------------------

@@ -130,6 +130,13 @@ describe('synthesize governance', () => {
     expect(() => synthesize(app)).toThrow(/at most one ActionsPolicy/);
   });
 
+  test('rejects a retention period that is not a positive whole number of days', () => {
+    const app = new App();
+    const org = new Organization(app, 'acme', { login: 'acme' });
+    expect(() => new ActionsPolicy(org, 'zero', { retentionDays: 0 })).toThrow(/positive integer/);
+    expect(() => new ActionsPolicy(org, 'fraction', { retentionDays: 7.5 })).toThrow(/positive integer/);
+  });
+
   test('rejects a select property with no allowed values', () => {
     const app = new App();
     const org = new Organization(app, 'acme', { login: 'acme' });

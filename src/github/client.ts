@@ -92,6 +92,12 @@ interface CustomRepositoryRolesResponse {
   }>;
 }
 
+/** Shape of `GET /orgs/{org}/actions/permissions/artifact-and-log-retention` (not a typed Octokit method). */
+interface RetentionResponse {
+  days: number;
+  maximum_allowed_days: number;
+}
+
 interface IssueFieldResponse {
   id: number;
   name: string;
@@ -263,7 +269,7 @@ export interface LiveRepositoryMergeSettings extends Required<RepositoryMergeSet
  */
 export type LiveOrgSettings = OrgSettingsManifest;
 
-/** The org's effective Actions policy, assembled from three endpoints. */
+/** The org's effective Actions policy, assembled from several endpoints. */
 export interface LiveActionsPolicy {
   readonly enabledRepositories: EnabledRepositories;
   /** Names of the repositories allowed to run Actions, when the policy is `selected`. */
@@ -273,6 +279,7 @@ export interface LiveActionsPolicy {
   readonly allowedActionsConfig?: AllowedActionsConfig;
   readonly defaultWorkflowPermissions: DefaultWorkflowPermissions;
   readonly canApprovePullRequestReviews: boolean;
+  readonly retentionDays: number;
 }
 
 /**
@@ -562,6 +569,7 @@ export interface GitHubClient {
       canApprovePullRequestReviews?: boolean;
     },
   ): Promise<void>;
+  setActionsRetentionDays(org: string, days: number): Promise<void>;
 
   // Rulesets — /orgs/{org}/rulesets
   listRulesets(org: string): Promise<LiveRuleset[]>;
@@ -1523,6 +1531,10 @@ ${batch
     const { data: workflow } = await this.octokit.rest.actions.getGithubActionsDefaultWorkflowPermissionsOrganization({
       org,
     });
+    const { data: retention } = await this.octokit.request<string>(
+      'GET /orgs/{org}/actions/permissions/artifact-and-log-retention',
+      { org },
+    );
 
     let allowedActionsConfig: AllowedActionsConfig | undefined;
     if (permissions.allowed_actions === 'selected') {
@@ -1550,6 +1562,7 @@ ${batch
       allowedActionsConfig,
       defaultWorkflowPermissions: workflow.default_workflow_permissions,
       canApprovePullRequestReviews: workflow.can_approve_pull_request_reviews,
+      retentionDays: (retention as RetentionResponse).days,
     };
   }
 
@@ -1600,6 +1613,10 @@ ${batch
       default_workflow_permissions: params.defaultWorkflowPermissions,
       can_approve_pull_request_reviews: params.canApprovePullRequestReviews,
     });
+  }
+
+  async setActionsRetentionDays(org: string, days: number): Promise<void> {
+    await this.octokit.request('PUT /orgs/{org}/actions/permissions/artifact-and-log-retention', { org, days });
   }
 
   // ---- Rulesets ------------------------------------------------------------

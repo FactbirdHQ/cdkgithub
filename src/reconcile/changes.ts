@@ -131,7 +131,7 @@ export interface UpdateOrgSettings {
 
 /**
  * Bring the Actions policy in line. `fields` names what differs; `policy` carries
- * the declaration so the applier knows which of the three endpoints to call.
+ * the declaration so the applier knows which of its endpoints to call.
  */
 export interface UpdateActionsPolicy {
   readonly kind: 'actions-policy';

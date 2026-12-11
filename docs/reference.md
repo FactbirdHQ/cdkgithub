@@ -502,14 +502,22 @@ new ActionsPolicy(org, "actions", {
   },
   defaultWorkflowPermissions: "read",
   canApprovePullRequestReviews: false,
+  retentionDays: 30,
 });
 ```
 
-Three endpoints behind one construct: which repositories may run Actions,
-which actions they may run, and what the `GITHUB_TOKEN` starts with. One
-policy per organization; a second fails synthesis. With
+Several endpoints behind one construct: which repositories may run Actions,
+which actions they may run, what the `GITHUB_TOKEN` starts with, and how many
+days GitHub keeps checks, workflow runs, commit statuses, artifacts and logs.
+One policy per organization; a second fails synthesis. With
 `enabledRepositories: "selected"`, name the repositories in
 `selectedRepositories` and they resolve to ids at apply time.
+
+`retentionDays` must be a positive integer. The enterprise caps it, and
+GitHub rejects a larger value at apply time. Expiry also removes the check
+runs and statuses of third-party apps. A required status check on a pull
+request whose head is older than the period shows as "Expected" until a new
+run reports it.
 
 ### RunnerGroup
 
