@@ -179,6 +179,7 @@ describe('organization settings and the actions policy', () => {
           },
           defaultWorkflowPermissions: 'write',
           canApprovePullRequestReviews: true,
+          retentionDays: 90,
         },
       }),
     );
@@ -195,6 +196,7 @@ describe('organization settings and the actions policy', () => {
         allowedActions: 'all',
         defaultWorkflowPermissions: 'write',
         canApprovePullRequestReviews: true,
+        retentionDays: 90,
       },
     });
     const state = live({ actions: client.actions });
@@ -232,6 +234,7 @@ describe('organization settings and the actions policy', () => {
         allowedActions: 'all',
         defaultWorkflowPermissions: 'write',
         canApprovePullRequestReviews: true,
+        retentionDays: 90,
       },
     });
     const state = live({ actions: client.actions });
@@ -254,6 +257,45 @@ describe('organization settings and the actions policy', () => {
         canApprovePullRequestReviews: undefined,
       },
     ]);
+  });
+
+  test('writes the retention period alone when only it differs', async () => {
+    const client = new FakeClient({
+      actions: {
+        enabledRepositories: 'all',
+        allowedActions: 'all',
+        defaultWorkflowPermissions: 'read',
+        canApprovePullRequestReviews: false,
+        retentionDays: 5,
+      },
+    });
+    const state = live({ actions: client.actions });
+    const changes = plan(desired({ actions: { defaultWorkflowPermissions: 'read', retentionDays: 30 } }), state);
+
+    expect(changes).toHaveLength(1);
+    if (changes[0]!.kind === 'actions-policy') {
+      expect(changes[0]!.fields).toEqual([{ field: 'retentionDays', from: 5, to: 30 }]);
+    }
+
+    await apply(client, 'acme', changes, state, {});
+
+    expect(client.callsTo('setActionsRetentionDays')).toEqual([30]);
+    expect(client.callsTo('setDefaultWorkflowPermissions')).toEqual([]);
+  });
+
+  test('leaves the retention period alone when the definition omits it', () => {
+    const changes = plan(
+      desired({ actions: { defaultWorkflowPermissions: 'read' } }),
+      live({
+        actions: {
+          enabledRepositories: 'all',
+          defaultWorkflowPermissions: 'read',
+          canApprovePullRequestReviews: false,
+          retentionDays: 5,
+        },
+      }),
+    );
+    expect(changes).toEqual([]);
   });
 });
 

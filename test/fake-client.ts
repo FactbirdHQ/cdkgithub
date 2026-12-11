@@ -173,6 +173,7 @@ export class FakeClient implements GitHubClient {
       allowedActions: 'all',
       defaultWorkflowPermissions: 'write',
       canApprovePullRequestReviews: true,
+      retentionDays: 90,
     };
     this.rulesets = state.rulesets ?? [];
     this.securityConfigurations = state.securityConfigurations ?? [];
@@ -419,6 +420,10 @@ export class FakeClient implements GitHubClient {
     },
   ): Promise<void> {
     this.record('setDefaultWorkflowPermissions', params);
+  }
+
+  async setActionsRetentionDays(_org: string, days: number): Promise<void> {
+    this.record('setActionsRetentionDays', days);
   }
 
   // ---- rulesets ------------------------------------------------------------

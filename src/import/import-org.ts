@@ -133,6 +133,7 @@ export async function importOrganization(
       allowedActionsConfig: actions.allowedActionsConfig,
       defaultWorkflowPermissions: actions.defaultWorkflowPermissions,
       canApprovePullRequestReviews: actions.canApprovePullRequestReviews,
+      retentionDays: actions.retentionDays,
     });
   }
 

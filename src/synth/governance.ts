@@ -82,6 +82,8 @@ export interface ActionsPolicyManifest {
   readonly defaultWorkflowPermissions?: DefaultWorkflowPermissions;
   /** Whether workflow runs may approve pull requests. Enabling this is a known risk. */
   readonly canApprovePullRequestReviews?: boolean;
+  /** Days GitHub keeps checks, workflow runs, commit statuses, artifacts and logs. */
+  readonly retentionDays?: number;
 }
 
 // ---------------------------------------------------------------------------

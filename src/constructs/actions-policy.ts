@@ -32,6 +32,15 @@ export interface ActionsPolicyProps {
 
   /** Whether workflow runs may approve pull requests. */
   readonly canApprovePullRequestReviews?: boolean;
+
+  /**
+   * Days GitHub keeps checks, workflow runs, commit statuses, artifacts and
+   * logs, including the checks and statuses of third-party apps. An expired
+   * check counts as never reported, so a required status check on a pull
+   * request older than this goes back to "Expected" until a new run reports
+   * it. The enterprise caps the value.
+   */
+  readonly retentionDays?: number;
 }
 
 /**
@@ -50,6 +59,7 @@ export interface ActionsPolicyProps {
  *   },
  *   defaultWorkflowPermissions: 'read',
  *   canApprovePullRequestReviews: false,
+ *   retentionDays: 30,
  * });
  * ```
  */
@@ -58,6 +68,10 @@ export class ActionsPolicy extends Construct {
 
   constructor(scope: Construct, id: string, props: ActionsPolicyProps) {
     super(scope, id);
+    const { retentionDays } = props;
+    if (retentionDays !== undefined && !(Number.isInteger(retentionDays) && retentionDays >= 1)) {
+      throw new Error(`ActionsPolicy "${id}": retentionDays must be a positive integer, got ${retentionDays}.`);
+    }
     this.props = props;
   }
 }

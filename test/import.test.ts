@@ -47,6 +47,7 @@ function orgClient(): FakeClient {
       allowedActions: 'local_only',
       defaultWorkflowPermissions: 'read',
       canApprovePullRequestReviews: false,
+      retentionDays: 30,
     },
     customRepositoryRoles: [
       {
@@ -179,7 +180,7 @@ describe('importOrganization', () => {
       }),
     ]);
 
-    expect(state.actions).toEqual(expect.objectContaining({ allowedActions: 'local_only' }));
+    expect(state.actions).toEqual(expect.objectContaining({ allowedActions: 'local_only', retentionDays: 30 }));
     expect(state.customRepositoryRoles).toEqual([
       expect.objectContaining({ name: 'Merge Queue Jumper', baseRole: 'push' }),
     ]);

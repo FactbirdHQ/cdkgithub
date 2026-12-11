@@ -46,8 +46,8 @@ export async function applyGovernanceChange(change: GovernanceChange, ctx: Gover
       const changedAny = (...names: string[]) => names.some((n) => changed.has(n));
       ctx.log(`Updating the Actions policy (${fieldNames(change.fields)})`);
 
-      // The policy spans three endpoints, so each one is written only when one
-      // of its own fields differs. Writing all three would re-PUT settings
+      // The policy spans several endpoints, so each one is written only when one
+      // of its own fields differs. Writing all of them would re-PUT settings
       // nobody asked to change.
       if (changedAny('enabledRepositories', 'allowedActions')) {
         await client.setActionsPermissions(org, {
@@ -69,6 +69,9 @@ export async function applyGovernanceChange(change: GovernanceChange, ctx: Gover
           defaultWorkflowPermissions: policy.defaultWorkflowPermissions,
           canApprovePullRequestReviews: policy.canApprovePullRequestReviews,
         });
+      }
+      if (policy.retentionDays !== undefined && changed.has('retentionDays')) {
+        await client.setActionsRetentionDays(org, policy.retentionDays);
       }
       return;
     }
