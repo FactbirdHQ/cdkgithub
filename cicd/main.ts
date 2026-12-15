@@ -45,7 +45,7 @@ const setupBun = setupBunV2.pinned(
 
 const checkout = checkoutV7.pinned('3d3c42e5aac5ba805825da76410c181273ba90b1', 'v7.0.1')({});
 
-const setupNode = setupNodeV6.pinned('249970729cb0ef3589644e2896645e5dc5ba9c38', 'v6.5.0');
+const setupNode = setupNodeV6.pinned('8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce', 'v7.2.0');
 
 /**
  * A named image rather than `ubuntu-latest`, so the image a job runs on changes
@@ -173,8 +173,8 @@ new Job(devenvUpdate, 'update', {
     { name: 'Install devenv', run: 'nix profile install nixpkgs#devenv' },
     { name: 'Update devenv.lock', run: 'devenv update' },
     createPullRequestV8.pinned(
-      '5f6978faf089d4d20b00c7766989d076bb2fc7f1',
-      'v8.1.1',
+      '3ffccacd46053766916f087ce41d627c0b8cf2d1',
+      'v8.1.3',
     )({
       name: 'Open pull request',
       with: {
