@@ -50,6 +50,13 @@ export interface RepositoryProps {
   /** Delete the head branch once a pull request merges. */
   readonly deleteBranchOnMerge?: boolean;
 
+  /**
+   * Offer "Update branch" on a pull request that is behind its base, without
+   * requiring the update. GitHub takes no such field when it creates a
+   * repository, so the next apply sets it on a new one.
+   */
+  readonly allowUpdateBranch?: boolean;
+
   /** Feature tabs on a repository created from this declaration. */
   readonly hasIssues?: boolean;
   readonly hasProjects?: boolean;
@@ -83,8 +90,8 @@ export interface RepositoryProps {
  * it does.
  *
  * On an adopted repository only the merge settings are enforced, and only the
- * ones declared: `allowMergeCommit`, `allowSquashMerge`, `allowRebaseMerge` and
- * `deleteBranchOnMerge`. Visibility, description and feature tabs describe what
+ * ones declared: `allowMergeCommit`, `allowSquashMerge`, `allowRebaseMerge`,
+ * `deleteBranchOnMerge` and `allowUpdateBranch`. Visibility, description and feature tabs describe what
  * to create and are never read back, so a declaration cannot open or close a
  * repository that exists. An archived repository is read-only and left alone.
  *

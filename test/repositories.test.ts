@@ -92,6 +92,7 @@ function liveWith(settings: Partial<LiveRepositoryMergeSettings> & { repository:
         allowSquashMerge: true,
         allowRebaseMerge: true,
         deleteBranchOnMerge: false,
+        allowUpdateBranch: false,
         ...settings,
       },
     ],
@@ -102,18 +103,19 @@ describe('merge settings on an existing repository', () => {
   test('a declared setting that differs is planned, with only the fields that differ', () => {
     expect(
       planRepositories(
-        [{ name: 'netcore', ...squashOnly, deleteBranchOnMerge: true }],
+        [{ name: 'netcore', ...squashOnly, deleteBranchOnMerge: true, allowUpdateBranch: true }],
         liveWith({ repository: 'netcore' }),
       ),
     ).toEqual([
       {
         kind: 'repository-merge-settings',
         repository: 'netcore',
-        settings: { ...squashOnly, deleteBranchOnMerge: true },
+        settings: { ...squashOnly, deleteBranchOnMerge: true, allowUpdateBranch: true },
         fields: [
           { field: 'allowMergeCommit', from: true, to: false },
           { field: 'allowRebaseMerge', from: true, to: false },
           { field: 'deleteBranchOnMerge', from: false, to: true },
+          { field: 'allowUpdateBranch', from: false, to: true },
         ],
       },
     ]);

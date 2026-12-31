@@ -908,6 +908,7 @@ type MergeSettingsData = Record<
     squashMergeAllowed: boolean;
     rebaseMergeAllowed: boolean;
     deleteBranchOnMerge: boolean;
+    allowUpdateBranch: boolean;
   } | null
 >;
 
@@ -1426,7 +1427,7 @@ export class OctokitGitHubClient implements GitHubClient {
 ${batch
   .map(
     (_, i) =>
-      `  r${i}: repository(owner: $owner, name: $r${i}) { name isArchived mergeCommitAllowed squashMergeAllowed rebaseMergeAllowed deleteBranchOnMerge }`,
+      `  r${i}: repository(owner: $owner, name: $r${i}) { name isArchived mergeCommitAllowed squashMergeAllowed rebaseMergeAllowed deleteBranchOnMerge allowUpdateBranch }`,
   )
   .join('\n')}
 }`;
@@ -1444,6 +1445,7 @@ ${batch
           allowSquashMerge: found.squashMergeAllowed,
           allowRebaseMerge: found.rebaseMergeAllowed,
           deleteBranchOnMerge: found.deleteBranchOnMerge,
+          allowUpdateBranch: found.allowUpdateBranch,
         },
       ];
     });
@@ -1457,6 +1459,7 @@ ${batch
       allow_squash_merge: settings.allowSquashMerge,
       allow_rebase_merge: settings.allowRebaseMerge,
       delete_branch_on_merge: settings.deleteBranchOnMerge,
+      allow_update_branch: settings.allowUpdateBranch,
     });
   }
 

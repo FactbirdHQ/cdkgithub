@@ -346,8 +346,8 @@ new BranchProtection(deck, "main", {
 
 A declared repository the organization does not have is created. On an
 existing one, the declared merge settings (`allowMergeCommit`,
-`allowSquashMerge`, `allowRebaseMerge`, `deleteBranchOnMerge`) are diffed and
-written, an archived repository excepted, and every other prop is ignored.
+`allowSquashMerge`, `allowRebaseMerge`, `deleteBranchOnMerge`,
+`allowUpdateBranch`) are diffed and written, an archived repository excepted, and every other prop is ignored.
 Nothing deletes a repository. Unset visibility resolves to `internal` under an
 enterprise account and to `private` otherwise; `public` is never inferred, and
 an existing repository's visibility is never changed. `BranchProtection`

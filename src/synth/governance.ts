@@ -519,6 +519,7 @@ export interface RepositoryMergeSettings {
   readonly allowSquashMerge?: boolean;
   readonly allowRebaseMerge?: boolean;
   readonly deleteBranchOnMerge?: boolean;
+  readonly allowUpdateBranch?: boolean;
 }
 
 export const REPOSITORY_MERGE_SETTINGS = [
@@ -526,6 +527,7 @@ export const REPOSITORY_MERGE_SETTINGS = [
   'allowSquashMerge',
   'allowRebaseMerge',
   'deleteBranchOnMerge',
+  'allowUpdateBranch',
 ] as const satisfies ReadonlyArray<keyof RepositoryMergeSettings>;
 
 /** A repository to create, or to hold to its declared merge settings where it exists. */
