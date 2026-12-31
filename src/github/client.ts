@@ -1468,7 +1468,9 @@ ${batch
       org,
       per_page: 100,
     });
-    return installations.map((i) => ({
+    // GitHub can list an installation as null, although its schema says otherwise.
+    const listed = installations.filter((i): i is NonNullable<typeof i> => i !== null);
+    return listed.map((i) => ({
       id: i.id,
       appId: i.app_id,
       slug: i.app_slug,

@@ -419,3 +419,18 @@ describe('listCollaboratorsOfRepositories', () => {
     await expect(client.listCollaboratorsOfRepositories('acme', ['deck'])).rejects.toThrow('partial');
   });
 });
+
+describe('listAppInstallations', () => {
+  test('skips an installation GitHub lists as null', async () => {
+    const client = clientWith({
+      paginate: async () => [
+        null,
+        { id: 7, app_id: 150926, app_slug: 'ci-token-generator', repository_selection: 'all' },
+      ],
+      rest: { orgs: { listAppInstallations: () => undefined } },
+    });
+    await expect(client.listAppInstallations('acme')).resolves.toEqual([
+      { id: 7, appId: 150926, slug: 'ci-token-generator', repositorySelection: 'all' },
+    ]);
+  });
+});
