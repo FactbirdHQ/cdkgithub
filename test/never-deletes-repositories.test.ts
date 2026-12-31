@@ -127,6 +127,7 @@ describe('an existing repository is never opened or closed', () => {
     // A whole manifest passed where merge settings are expected.
     await client.updateRepositoryMergeSettings('acme', 'app', {
       deleteBranchOnMerge: true,
+      allowUpdateBranch: true,
       visibility: 'public',
       name: 'renamed',
     } as never);
@@ -141,6 +142,7 @@ describe('an existing repository is never opened or closed', () => {
           allow_squash_merge: undefined,
           allow_rebase_merge: undefined,
           delete_branch_on_merge: true,
+          allow_update_branch: true,
         },
       },
     ]);
